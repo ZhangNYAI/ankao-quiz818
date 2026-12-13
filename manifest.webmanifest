@@ -1,0 +1,25 @@
+{
+  "name": "安考练习 · 安全员离线题库",
+  "short_name": "安考练习",
+  "description": "安全员考试离线刷题、错题本与错题背诵",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#e8efec",
+  "theme_color": "#172b31",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
