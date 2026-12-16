@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#172b31"/>
-  <path d="M0 386h512v126H0z" fill="#285a63"/>
-  <path d="M0 452h512v60H0z" fill="#dc7136"/>
-  <path d="M105 119h302v248c0 31-23 56-54 62l-97 24-97-24c-31-6-54-31-54-62V119z" fill="#fbfcf9" opacity=".98"/>
-  <path d="M126 140h260v225c0 20-15 36-35 40l-95 23-95-23c-20-4-35-20-35-40V140z" fill="#e8efec"/>
-  <text x="256" y="337" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="214" font-weight="700" fill="#285a63">安</text>
-</svg>
