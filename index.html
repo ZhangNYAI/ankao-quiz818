@@ -2164,6 +2164,10 @@
       const STORAGE_KEY = "aqQuizProgress:v1";
       const WRONG_STORAGE_KEY = "my_wrong_questions";
       const WRONG_SETTINGS_KEY = "wrongQuestionSettings:v1";
+      const BANK_VERSION_KEY = "aqQuizBankVersion";
+      const bankVersion = typeof questionBankVersion === "undefined"
+        ? "unknown"
+        : questionBankVersion;
       const bank = typeof questionBank === "undefined" ? null : questionBank;
       const chapterKeys = bank ? Object.keys(bank) : [];
       const questionMaps = new Map();
@@ -2645,12 +2649,15 @@
         const groups = [
           {
             label: "技术部分",
-            keys: chapterKeys.filter((key) => key.includes("技术部分"))
+            keys: chapterKeys.filter((key) => (
+              key.includes("技术部分") || key.includes("新增考题")
+            ))
           },
           {
             label: "专项工程",
             keys: chapterKeys.filter((key) => (
               !key.includes("技术部分")
+              && !key.includes("新增考题")
               && !key.includes("安全生产知识")
               && !key.includes("法规部分")
             ))
@@ -3461,6 +3468,21 @@
           );
         });
 
+        let resetForNewBank = false;
+        try {
+          if (
+            bankVersion !== "unknown"
+            && window.localStorage.getItem(BANK_VERSION_KEY) !== bankVersion
+          ) {
+            window.localStorage.removeItem(STORAGE_KEY);
+            window.localStorage.removeItem(WRONG_STORAGE_KEY);
+            window.localStorage.setItem(BANK_VERSION_KEY, bankVersion);
+            resetForNewBank = true;
+          }
+        } catch (error) {
+          storageAvailable = false;
+        }
+
         store = loadStore();
         wrongSettings = loadWrongSettings();
         wrongErrorThreshold = wrongSettings.errorThreshold;
@@ -3481,6 +3503,9 @@
         persistWrongQuestions();
         persistStore();
         render();
+        if (resetForNewBank) {
+          showToast("题库已更新，旧练习进度和错题记录已重置");
+        }
 
         elements.chapterSelect.addEventListener("change", () => {
           currentChapter = elements.chapterSelect.value;
